@@ -51,26 +51,8 @@ Litmus는 [litmus.jbnu.ac.kr](https://litmus.jbnu.ac.kr)에서 이용할 수 있
 
 ## 개발진
 
-### 2024년
-<a href="https://github.com/bootkorea"><img src="https://github.com/bootkorea.png" width="50" style="border-radius: 50%;"/></a>
-<a href="https://github.com/tjdeo1102"><img src="https://github.com/tjdeo1102.png" width="50" style="border-radius: 50%;"/></a>
-<a href="https://github.com/afpine"><img src="https://github.com/afpine.png" width="50" style="border-radius: 50%;"/></a>
-<a href="https://github.com/daeuning"><img src="https://github.com/daeuning.png" width="50" style="border-radius: 50%;"/></a>
-<a href="https://github.com/jys-jeong"><img src="https://github.com/jys-jeong.png" width="50" style="border-radius: 50%;"/></a>
-<a href="https://github.com/sooinji"><img src="https://github.com/sooinji.png" width="50" style="border-radius: 50%;"/></a>
-<a href="https://github.com/dameun2224"><img src="https://github.com/dameun2224.png" width="50" style="border-radius: 50%;"/></a>
-<a href="https://github.com/seoharu"><img src="https://github.com/seoharu.png" width="50" style="border-radius: 50%;"/></a>
-<a href="https://github.com/Jggyu"><img src="https://github.com/Jggyu.png" width="50" style="border-radius: 50%;"/></a>
-<a href="https://github.com/JC-arl"><img src="https://github.com/JC-arl.png" width="50" style="border-radius: 50%;"/></a>
-
 ### 2025년
-<a href="https://github.com/dameun2224"><img src="https://github.com/dameun2224.png" width="50" style="border-radius: 50%;"/></a>
 <a href="https://github.com/jeong-gu"><img src="https://github.com/jeong-gu.png" width="50" style="border-radius: 50%;"/></a>
-<a href="https://github.com/Jggyu"><img src="https://github.com/Jggyu.png" width="50" style="border-radius: 50%;"/></a>
-<a href="https://github.com/JC-arl"><img src="https://github.com/JC-arl.png" width="50" style="border-radius: 50%;"/></a>
-<a href="https://github.com/rlathdns"><img src="https://github.com/rlathdns.png" width="50" style="border-radius: 50%;"/></a>
-<a href="https://github.com/les151"><img src="https://github.com/les151.png" width="50" style="border-radius: 50%;"/></a>
-
 
 자세한 역할 및 기여 내역은 Wiki에서 확인할 수 있습니다.
 

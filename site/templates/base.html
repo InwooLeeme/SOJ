@@ -317,7 +317,6 @@
             --active-nav-bg: #FFF;
             --contest-info-bg: #FFF;
             --contest-info-text: #17171B;
-            --footer-text: #8391A1;
             --pagination-active-bg: #f2f3f4;
             --pagination-text: #8391A1;
             --form-error-bg: rgba(255, 0, 0, 0.3);
@@ -365,7 +364,6 @@
             --active-nav-bg: #1e1e1e;
             --contest-info-bg: #2a2a2e;
             --contest-info-text: #E8E8EC;
-            --footer-text: #8391A1;
             --pagination-active-bg: #333;
             --pagination-text: #8391A1;
             --form-error-bg: rgba(255, 0, 0, 0.15);
@@ -767,39 +765,6 @@
                 width: 95%;
             }
         }
-        /* footer 디자인 */
-        footer {
-            background: var(--background-second);
-            color: var(--footer-text);
-            border: none;
-            position: relative;
-            width: 100%;
-            height: 40px;
-            text-align: center;
-            z-index: 1000;
-            margin-top: auto;
-        }
-        #footer-content {
-            width: 306px;
-            margin: 0 auto;
-            text-align: left;
-        }
-        footer .copyright {
-            font-weight: 500;
-        }
-        footer a:link {
-            color: var(--footer-text);
-        }
-        footer a:visited {
-            color: var(--footer-text);
-        }
-        footer a:hover {
-            color: var(--footer-text);
-        }
-        #footer-content a:active {
-            color: var(--footer-text);
-        }
-
         @media (max-width: 830px) {
             #nav-list li:not(.home-nav-element):not(.user-nav-element) {
                 display: none;
@@ -1172,29 +1137,6 @@
     {% endif %}
 
     {% block bodyend %}{% endblock %}
-
-    <footer>
-        <div id="footer-content">
-            <a href="{{ url('term_one') }}" target="_blank" rel="noopener noreferrer">Litmus 서비스 표준약관</a>
-            <br><a class="copyright" href="https://sites.google.com/view/jbnu-alps" target="_blank" rel="noopener noreferrer">Copyright @ JBNU and ALPS All rights reserved.</a><br>
-            {% if i18n_config.footer %}
-                {{ i18n_config.footer|safe }} |
-            {% endif %}
-            {#
-            <!-- <form action="{{ url('set_language') }}" method="post" style="display: inline">
-                {% csrf_token %}
-                <input name="next" type="hidden" value="{{ request.get_full_path() }}">
-                <select name="language" onchange="form.submit()" style="height: 1.5em">
-                    {% for language in language_info_list(LANGUAGES) %}
-                        <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %}selected{% endif %}>
-                            {{ language.name_local }} ({{ language.code }})
-                        </option>
-                    {% endfor %}
-                </select>
-            </form> -->
-            #}
-        </div>
-    </footer>
 </div>
 </body>
 </html>

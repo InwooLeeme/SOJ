@@ -16,3 +16,9 @@ class HomePageTestCase(TestCase):
         content = self.response.content.decode()
         self.assertIn('--brand-red: #EA002C;', content)
         self.assertIn('--brand-orange: #F47725;', content)
+
+    def test_footer_removed(self):
+        content = self.response.content.decode()
+        self.assertNotIn('<footer>', content)
+        self.assertNotIn('서비스 표준약관', content)
+        self.assertNotIn('JBNU and ALPS', content)

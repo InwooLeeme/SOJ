@@ -40,17 +40,6 @@ class HomePageTestCase(TestCase):
 
 @override_settings(COMPRESS_ENABLED=False)
 class HomeHeroTestCase(TestCase):
-    @classmethod
-    def setUpTestData(cls):
-        from judge.models import Language
-
-        Language.objects.create(
-            key='PY3', common_name='Python', ace='python', pygments='python3', extension='py',
-        )
-        Language.objects.create(
-            key='CPP17', common_name='C++', ace='c_cpp', pygments='cpp', extension='cpp',
-        )
-
     def setUp(self):
         self.response = self.client.get('/')
 
@@ -59,15 +48,10 @@ class HomeHeroTestCase(TestCase):
         self.assertContains(
             self.response, '프로그래밍 문제를 풀고 온라인으로 채점받을 수 있는 곳입니다.')
 
-    def test_stat_labels(self):
-        for label in ('문제', '사용자', '제출', '채점 언어'):
-            self.assertContains(self.response, label)
-
-    def test_language_count_is_called_not_repr(self):
+    def test_stats_banner_removed(self):
         content = self.response.content.decode()
-        self.assertIn('<span class="home-stat-value">2</span>', content)
-        self.assertNotIn('bound method', content)
-        self.assertNotIn('<function', content)
+        self.assertNotIn('id="home-stats"', content)
+        self.assertNotIn('class="home-stat"', content)
 
     def test_old_home_markup_removed(self):
         content = self.response.content.decode()

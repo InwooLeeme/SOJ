@@ -28,3 +28,11 @@ class HomePageTestCase(TestCase):
         self.assertIn('<span class="site-logo">SKOJ</span>', content)
         self.assertNotIn('Litmuslogosvg', content)
         self.assertNotIn('data-site-logo', content)
+
+    def test_active_nav_uses_brand_colors(self):
+        content = self.response.content.decode()
+        self.assertIn('border-bottom: 3px solid var(--brand-orange)', content)
+
+    def test_home_marks_assignments_active(self):
+        content = self.response.content.decode()
+        self.assertIn("assignmentsLink.classList.add('active')", content)

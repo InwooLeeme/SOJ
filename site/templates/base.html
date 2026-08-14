@@ -105,12 +105,20 @@
             document.addEventListener('DOMContentLoaded', function() {
                 const currentPath = window.location.pathname;
                 const navLinks = document.querySelectorAll('#nav-list > li > a');
-                
+
+                if (currentPath === '/') {
+                    // 홈에서는 ASSIGNMENTS를 활성으로 표시한다.
+                    const assignmentsLink = document.querySelector(
+                        '#nav-list > li > a[href="/contests/1/"]');
+                    if (assignmentsLink) {
+                        assignmentsLink.classList.add('active');
+                    }
+                    return;
+                }
+
                 navLinks.forEach(link => {
                     const href = link.getAttribute('href');
-                    if (href && currentPath.includes(href) && href !== '/') {
-                        link.classList.add('active');
-                    } else if (href === '/' && currentPath === '/') {
+                    if (href && href !== '/' && currentPath.includes(href)) {
                         link.classList.add('active');
                     }
                 });
@@ -615,6 +623,7 @@
             height: 18px;
             transition: color 0.3s;
             text-align: center;
+            border-bottom: 3px solid transparent;
         }
         nav ul li a:link, nav ul li button:link {
             color: var(--font-black);
@@ -624,8 +633,13 @@
             margin: 0;
         }
         nav ul li a.active, nav ul li button.active {
-            color: var(--primary-color);
+            color: var(--brand-red);
             background: var(--active-nav-bg);
+            border-bottom: 3px solid var(--brand-orange);
+        }
+        nav ul li.home-nav-element a,
+        nav ul li.home-nav-element a.active {
+            border-bottom: 3px solid transparent;
         }
         nav ul li a .nav-expand, nav ul li button .nav-expand {
             display: none;

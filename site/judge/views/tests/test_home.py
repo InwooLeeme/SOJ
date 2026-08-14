@@ -22,3 +22,9 @@ class HomePageTestCase(TestCase):
         self.assertNotIn('<footer>', content)
         self.assertNotIn('서비스 표준약관', content)
         self.assertNotIn('JBNU and ALPS', content)
+
+    def test_text_logo_replaces_image(self):
+        content = self.response.content.decode()
+        self.assertIn('<span class="site-logo">SKOJ</span>', content)
+        self.assertNotIn('Litmuslogosvg', content)
+        self.assertNotIn('data-site-logo', content)

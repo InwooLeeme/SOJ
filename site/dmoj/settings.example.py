@@ -47,8 +47,8 @@ DEBUG = False
 ALLOWED_HOSTS = []
 
 SITE_ID = 1
-SITE_NAME = 'Litmus'
-SITE_LONG_NAME = 'Litmus: Modern Online Judge'
+SITE_NAME = 'SKOJ'
+SITE_LONG_NAME = 'SKALA Online Judge'
 SITE_ADMIN_EMAIL = 'litmus@jbnu.ac.kr'
 
 DMOJ_REQUIRE_STAFF_2FA = True

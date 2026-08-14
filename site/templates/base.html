@@ -787,18 +787,49 @@
                 width: 95%;
             }
         }
+        /* 830px 이하: 메뉴를 숨기지 않고 로고 행 아래로 줄바꿈한다. */
         @media (max-width: 830px) {
-            #nav-list li:not(.home-nav-element):not(.user-nav-element) {
-                display: none;
-            }
             #nav-list {
                 background: var(--mobile-nav-bg);
                 display: flex;
-                justify-content: space-between;
+                flex-wrap: wrap;
+                align-items: center;
                 top: 0;
+            }
+            #nav-list li.home-nav-element {
+                margin-right: auto;
+            }
+            #nav-list .user-nav-element {
+                order: 0;
+            }
+            #nav-list::after {
+                content: "";
+                flex-basis: 100%;
+                height: 0;
+                order: 1;
+            }
+            /* 로고와 로그인 영역이 첫 행을 채우고, 메뉴는 둘째 행으로 넘어간다. */
+            #nav-list li:not(.home-nav-element):not(.user-nav-element) {
+                order: 2;
             }
             #user-links ul li {
                 display: block !important;
+            }
+        }
+
+        /* 480px 이하: 메뉴를 감추고 햄버거 메뉴로 되돌린다. */
+        @media (max-width: 480px) {
+            #navicon {
+                display: block;
+            }
+            #nav-list li:not(.home-nav-element):not(.user-nav-element) {
+                display: none;
+            }
+            #nav-list.show li:not(.home-nav-element):not(.user-nav-element) {
+                display: block;
+            }
+            #nav-list {
+                justify-content: space-between;
             }
         }
 

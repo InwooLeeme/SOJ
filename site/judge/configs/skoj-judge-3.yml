@@ -1,7 +1,7 @@
 id: skoj-judge-3
 key: 9r7oKbKUToQoonQjstU3sK1JGG/hZCeZfWDW7dscTTOnh5msjA/wbPCW1Yu8NPChABUln/cUnbA30LVbqiOP6JYoSd9X6yjRR0pr
 problem_storage_globs:
-  - /Users/iin-u/Desktop/projects/SOJ/problems/*
+  - /home/ubuntu/problems/*
 runtime:
   as_x64: /usr/bin/x86_64-linux-gnu-as
   as_x86: /usr/bin/as

@@ -1,7 +1,7 @@
-id: litmus-judge-14
-key: uaEYztTtqglh5KuhDzTzNqrH1anIF41h7V7JMouB+IA=
+id: skoj-judge-2
+key: xRPVb7wGmN0w0r5VEYy+n6Rbmz/joQREghlG+z+ngT1m7IyO21dfeXIPKJgpFzfCsA4baYOojmb47VFxRlpTWabBx8FfaSGxZJfM
 problem_storage_globs:
-  - /home/ubuntu/problems/*
+  - /Users/iin-u/Desktop/projects/SOJ/problems/*
 runtime:
   as_x64: /usr/bin/x86_64-linux-gnu-as
   as_x86: /usr/bin/as

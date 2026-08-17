@@ -36,6 +36,7 @@ logo.png
 site/.github/
 litmus-backup/
 site/.git/
+docs/*
 
 # Personal history files
 .dmoj_history

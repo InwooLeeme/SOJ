@@ -105,12 +105,20 @@
             document.addEventListener('DOMContentLoaded', function() {
                 const currentPath = window.location.pathname;
                 const navLinks = document.querySelectorAll('#nav-list > li > a');
-                
+
+                if (currentPath === '/') {
+                    // 홈에서는 ASSIGNMENTS를 활성으로 표시한다.
+                    const assignmentsLink = document.querySelector(
+                        '#nav-list > li > a[href="/contests/1/"]');
+                    if (assignmentsLink) {
+                        assignmentsLink.classList.add('active');
+                    }
+                    return;
+                }
+
                 navLinks.forEach(link => {
                     const href = link.getAttribute('href');
-                    if (href && currentPath.includes(href) && href !== '/') {
-                        link.classList.add('active');
-                    } else if (href === '/' && currentPath === '/') {
+                    if (href && href !== '/' && currentPath.includes(href)) {
                         link.classList.add('active');
                     }
                 });
@@ -294,9 +302,12 @@
 
         /* 색상 변수설정 - Light theme (default) */
         :root {
-            --primary-color: #5C95D9;
+            /* SK 브랜드 컬러 */
+            --brand-red: #EA002C;
+            --brand-orange: #F47725;
+            --primary-color: var(--brand-red);
             --secondary-color: #9FCDF2;
-            --primary-hover-color: #5288C8;
+            --primary-hover-color: #C70025;
             --white-hover-color: #FAFAFA;
             --font-black: #17171B;
             --font-basic-black: #373D47;
@@ -314,7 +325,6 @@
             --active-nav-bg: #FFF;
             --contest-info-bg: #FFF;
             --contest-info-text: #17171B;
-            --footer-text: #8391A1;
             --pagination-active-bg: #f2f3f4;
             --pagination-text: #8391A1;
             --form-error-bg: rgba(255, 0, 0, 0.3);
@@ -339,9 +349,12 @@
 
         /* Dark theme overrides */
         [data-theme="dark"] {
-            --primary-color: #6BA3E8;
+            /* SK 브랜드 컬러 - 어두운 배경 대비용 밝은 변형 */
+            --brand-red: #FF3355;
+            --brand-orange: #FF8F45;
+            --primary-color: var(--brand-red);
             --secondary-color: #4A7CB5;
-            --primary-hover-color: #7BB0F0;
+            --primary-hover-color: #FF5C77;
             --white-hover-color: #2A2A2A;
             --font-black: #E8E8EC;
             --font-basic-black: #C8CDD3;
@@ -359,7 +372,6 @@
             --active-nav-bg: #1e1e1e;
             --contest-info-bg: #2a2a2e;
             --contest-info-text: #E8E8EC;
-            --footer-text: #8391A1;
             --pagination-active-bg: #333;
             --pagination-text: #8391A1;
             --form-error-bg: rgba(255, 0, 0, 0.15);
@@ -390,19 +402,15 @@
         /* google material symbols 설정 */
         .material-symbols-outlined.md-primary { color: rgba(92, 149, 217); }
         .material-symbols-outlined.md-dark-grey { color: rgba(131, 145, 161); }
-        .material-symbols-outlined.md-deactivate-grey { color: rgba(217, 217, 217); }
+        .material-symbols-outlined.md-deactivate-grey { color: var(--brand-orange); }
         .material-symbols-outlined.md-18 { font-size: 18px; }
         .material-symbols-outlined.md-24 { font-size: 24px; }
         .material-symbols-outlined.md-28 { font-size: 28px; }
         .material-symbols-outlined.md-contest-grad {
-            background: linear-gradient(to bottom, #FCE6A6, #9FCDF2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--brand-red);
         }
         .material-symbols-outlined.md-class-grad {
-            background: linear-gradient(to bottom, #A3D9D4, #9FCDF2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--brand-red);
         }
         .material-symbols-outlined.md-end-grad {
             background: linear-gradient(to bottom, #5C95D9, #454E56);
@@ -594,6 +602,14 @@
             padding-top: 0;
             padding-bottom: 0;
         }
+        .site-logo {
+            display: inline-block;
+            line-height: 44px;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: .22em;
+            color: var(--brand-red);
+        }
         nav ul li a, nav ul li button {
             display: inline-block;
             text-decoration: none;
@@ -603,6 +619,7 @@
             height: 18px;
             transition: color 0.3s;
             text-align: center;
+            border-bottom: 3px solid transparent;
         }
         nav ul li a:link, nav ul li button:link {
             color: var(--font-black);
@@ -612,8 +629,13 @@
             margin: 0;
         }
         nav ul li a.active, nav ul li button.active {
-            color: var(--primary-color);
+            color: var(--brand-red);
             background: var(--active-nav-bg);
+            border-bottom: 3px solid var(--brand-orange);
+        }
+        nav ul li.home-nav-element a,
+        nav ul li.home-nav-element a.active {
+            border-bottom: 3px solid transparent;
         }
         nav ul li a .nav-expand, nav ul li button .nav-expand {
             display: none;
@@ -761,51 +783,49 @@
                 width: 95%;
             }
         }
-        /* footer 디자인 */
-        footer {
-            background: var(--background-second);
-            color: var(--footer-text);
-            border: none;
-            position: relative;
-            width: 100%;
-            height: 40px;
-            text-align: center;
-            z-index: 1000;
-            margin-top: auto;
-        }
-        #footer-content {
-            width: 306px;
-            margin: 0 auto;
-            text-align: left;
-        }
-        footer .copyright {
-            font-weight: 500;
-        }
-        footer a:link {
-            color: var(--footer-text);
-        }
-        footer a:visited {
-            color: var(--footer-text);
-        }
-        footer a:hover {
-            color: var(--footer-text);
-        }
-        #footer-content a:active {
-            color: var(--footer-text);
-        }
-
+        /* 830px 이하: 메뉴를 숨기지 않고 로고 행 아래로 줄바꿈한다. */
         @media (max-width: 830px) {
-            #nav-list li:not(.home-nav-element):not(.user-nav-element) {
-                display: none;
-            }
             #nav-list {
                 background: var(--mobile-nav-bg);
                 display: flex;
-                justify-content: space-between;
+                flex-wrap: wrap;
+                align-items: center;
                 top: 0;
+            }
+            #nav-list li.home-nav-element {
+                margin-right: auto;
+            }
+            #nav-list .user-nav-element {
+                order: 0;
+            }
+            #nav-list::after {
+                content: "";
+                flex-basis: 100%;
+                height: 0;
+                order: 1;
+            }
+            /* 로고와 로그인 영역이 첫 행을 채우고, 메뉴는 둘째 행으로 넘어간다. */
+            #nav-list li:not(.home-nav-element):not(.user-nav-element) {
+                order: 2;
             }
             #user-links ul li {
                 display: block !important;
+            }
+        }
+
+        /* 480px 이하: 메뉴를 감추고 햄버거 메뉴로 되돌린다. */
+        @media (max-width: 480px) {
+            #navicon {
+                display: block;
+            }
+            #nav-list li:not(.home-nav-element):not(.user-nav-element) {
+                display: none;
+            }
+            #nav-list.show li:not(.home-nav-element):not(.user-nav-element) {
+                display: block;
+            }
+            #nav-list {
+                justify-content: space-between;
             }
         }
 
@@ -1083,25 +1103,6 @@
         
     </div>
 </nav>
-<script>
-    // CSP-safe logo fallback (no inline onerror handlers)
-    (function () {
-        const logos = document.querySelectorAll('img[data-site-logo="1"][data-fallback-src]');
-        logos.forEach(function (img) {
-            const applyFallback = function () {
-                if (img.dataset.fallbackApplied) return;
-                img.dataset.fallbackApplied = '1';
-                img.src = img.dataset.fallbackSrc;
-            };
-            img.addEventListener('error', applyFallback);
-
-            // If the image already failed before this script ran
-            if (img.complete && img.naturalWidth === 0) {
-                applyFallback();
-            }
-        });
-    })();
-</script>
 {% if request.in_contest %}
     <div id="contest-info">
         <div class="info" style="vertical-align: middle">
@@ -1166,29 +1167,6 @@
     {% endif %}
 
     {% block bodyend %}{% endblock %}
-
-    <footer>
-        <div id="footer-content">
-            <a href="{{ url('term_one') }}" target="_blank" rel="noopener noreferrer">Litmus 서비스 표준약관</a>
-            <br><a class="copyright" href="https://sites.google.com/view/jbnu-alps" target="_blank" rel="noopener noreferrer">Copyright @ JBNU and ALPS All rights reserved.</a><br>
-            {% if i18n_config.footer %}
-                {{ i18n_config.footer|safe }} |
-            {% endif %}
-            {#
-            <!-- <form action="{{ url('set_language') }}" method="post" style="display: inline">
-                {% csrf_token %}
-                <input name="next" type="hidden" value="{{ request.get_full_path() }}">
-                <select name="language" onchange="form.submit()" style="height: 1.5em">
-                    {% for language in language_info_list(LANGUAGES) %}
-                        <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %}selected{% endif %}>
-                            {{ language.name_local }} ({{ language.code }})
-                        </option>
-                    {% endfor %}
-                </select>
-            </form> -->
-            #}
-        </div>
-    </footer>
 </div>
 </body>
 </html>

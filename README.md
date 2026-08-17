@@ -25,6 +25,9 @@ Litmus는 [litmus.jbnu.ac.kr](https://litmus.jbnu.ac.kr)에서 이용할 수 있
 
 개발자를 위한 설치 및 설정 가이드는 Wiki를 참고하세요.
 
+macOS Apple Silicon에서 Docker로 전체 개발 환경과 DMOJ 채점기를 실행하려면
+[Docker 개발 환경 가이드](DOCKER.md)를 참고하세요.
+
 ## 스크린샷
 
 ### 메인 페이지

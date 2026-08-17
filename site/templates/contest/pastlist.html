@@ -69,7 +69,7 @@
             font-size: 24px;
             border: none;
             background: #FFFFFF;
-            color: var(--LITMUS-primary, #5C95D9);
+            color: var(--primary-color);
             border-radius: 50%;
         }
         .contest-group-item input[type="checkbox"]:checked + label .fa-regular.fa-circle::before {
@@ -123,6 +123,40 @@
 
         .text-align a:hover {
             color: var(--primary-color);
+        }
+        .contest-page-intro {
+            text-align: center;
+            padding: 32px 20px 24px;
+        }
+        /* contest-list-tabs.html(tabs-base.html)이 자체 h2/title-info를 렌더링해
+           위의 contest-page-intro와 중복되므로 탭 컴포넌트 쪽 제목만 숨긴다.
+           title-area의 상하 패딩(65px)도 숨겨진 제목 몫이라 함께 줄인다. */
+        .tabs .title-area {
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+        .tabs .title-area .title,
+        .tabs .title-area .title-info {
+            display: none;
+        }
+        .contest-page-title {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", "Nanum Myeongjo", serif;
+            font-size: 32px;
+            font-weight: 400;
+            color: var(--font-black);
+        }
+        .contest-page-rule {
+            display: block;
+            width: 60px;
+            height: 2px;
+            margin: 16px auto;
+            background: var(--brand-orange);
+        }
+        .contest-page-subtitle {
+            margin: 0;
+            font-size: 14px;
+            color: var(--font-grey);
         }
         .contest-div {
             background: none;
@@ -200,7 +234,7 @@
             vertical-align: middle;
             white-space: nowrap;
             font-weight: 500;
-            background: var(--LITMUS-Primary, #5C95D9);
+            background: var(--primary-color);
             border-radius: 10px;
             padding: 6px 12px;
             display: block;
@@ -217,7 +251,7 @@
             padding: 0;
             background: none;
             font-weight: 600;
-            background: var(--LITMUS-Primary, #5C95D9);
+            background: var(--primary-color);
         }
         form.contest-join-pseudotab {
             border-bottom-left-radius: 10px;
@@ -409,6 +443,13 @@
 {% block title_ruler %}{% endblock %}
 
 {% block title_row %}
+    <div class="contest-page-intro">
+        <h1 class="contest-page-title">{{ '과제' if is_practice else '대회' }}</h1>
+        <span class="contest-page-rule"></span>
+        <p class="contest-page-subtitle">
+            {% if is_practice %}종료된 과제를 확인하세요.{% else %}종료된 대회를 확인하세요.{% endif %}
+        </p>
+    </div>
     {% set tab = 'pastlist' %}
     {% include "contest/contest-list-tabs.html" %}
 {% endblock %}

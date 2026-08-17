@@ -305,9 +305,9 @@
             /* SK 브랜드 컬러 */
             --brand-red: #EA002C;
             --brand-orange: #F47725;
-            --primary-color: #5C95D9;
+            --primary-color: var(--brand-red);
             --secondary-color: #9FCDF2;
-            --primary-hover-color: #5288C8;
+            --primary-hover-color: #C70025;
             --white-hover-color: #FAFAFA;
             --font-black: #17171B;
             --font-basic-black: #373D47;
@@ -352,9 +352,9 @@
             /* SK 브랜드 컬러 - 어두운 배경 대비용 밝은 변형 */
             --brand-red: #FF3355;
             --brand-orange: #FF8F45;
-            --primary-color: #6BA3E8;
+            --primary-color: var(--brand-red);
             --secondary-color: #4A7CB5;
-            --primary-hover-color: #7BB0F0;
+            --primary-hover-color: #FF5C77;
             --white-hover-color: #2A2A2A;
             --font-black: #E8E8EC;
             --font-basic-black: #C8CDD3;
@@ -402,19 +402,15 @@
         /* google material symbols 설정 */
         .material-symbols-outlined.md-primary { color: rgba(92, 149, 217); }
         .material-symbols-outlined.md-dark-grey { color: rgba(131, 145, 161); }
-        .material-symbols-outlined.md-deactivate-grey { color: rgba(217, 217, 217); }
+        .material-symbols-outlined.md-deactivate-grey { color: var(--brand-orange); }
         .material-symbols-outlined.md-18 { font-size: 18px; }
         .material-symbols-outlined.md-24 { font-size: 24px; }
         .material-symbols-outlined.md-28 { font-size: 28px; }
         .material-symbols-outlined.md-contest-grad {
-            background: linear-gradient(to bottom, #FCE6A6, #9FCDF2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--brand-red);
         }
         .material-symbols-outlined.md-class-grad {
-            background: linear-gradient(to bottom, #A3D9D4, #9FCDF2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--brand-red);
         }
         .material-symbols-outlined.md-end-grad {
             background: linear-gradient(to bottom, #5C95D9, #454E56);

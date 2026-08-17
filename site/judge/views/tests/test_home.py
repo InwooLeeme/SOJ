@@ -17,6 +17,10 @@ class HomePageTestCase(TestCase):
         self.assertIn('--brand-red: #EA002C;', content)
         self.assertIn('--brand-orange: #F47725;', content)
 
+    def test_primary_color_uses_brand_red(self):
+        content = self.response.content.decode()
+        self.assertIn('--primary-color: var(--brand-red);', content)
+
     def test_footer_removed(self):
         content = self.response.content.decode()
         self.assertNotIn('<footer>', content)

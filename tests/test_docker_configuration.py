@@ -1,4 +1,7 @@
+import json
+import os
 from pathlib import Path
+import subprocess
 import unittest
 
 
@@ -6,6 +9,25 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class DockerApplicationConfigurationTest(unittest.TestCase):
+    @classmethod
+    def compose_config(cls):
+        environment = os.environ.copy()
+        environment['SKOJ_ENV_FILE'] = str(ROOT / '.env.docker.example')
+        result = subprocess.run(
+            [
+                'docker', 'compose',
+                '--env-file', str(ROOT / '.env.docker.example'),
+                '-f', str(ROOT / 'compose.yaml'),
+                'config', '--format', 'json',
+            ],
+            cwd=ROOT,
+            env=environment,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return json.loads(result.stdout)
+
     def test_application_image_is_ubuntu_2204(self):
         dockerfile = (ROOT / 'dockerfile').read_text()
         self.assertIn('FROM ubuntu:22.04', dockerfile)
@@ -35,3 +57,19 @@ class DockerApplicationConfigurationTest(unittest.TestCase):
         example = (ROOT / '.env.docker.example').read_text()
         self.assertIn('JUDGE_KEY=change-me', example)
         self.assertNotIn('/Users/', example)
+
+    def test_compose_defines_application_services(self):
+        config = self.compose_config()
+        self.assertEqual({'db', 'redis', 'web', 'celery', 'bridge'}, set(config['services']))
+
+        web_ports = config['services']['web']['ports']
+        self.assertTrue(any(
+            port.get('host_ip') == '127.0.0.1'
+            and str(port.get('published')) == '8000'
+            and int(port.get('target')) == 8000
+            for port in web_ports
+        ))
+
+        for internal_service in ('db', 'redis', 'bridge'):
+            with self.subTest(service=internal_service):
+                self.assertNotIn('ports', config['services'][internal_service])

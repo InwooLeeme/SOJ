@@ -276,8 +276,8 @@
 {% endblock %}
 
 {% block body %}
-<div class="alram">
-    <!-- <div class="alram-icon">📢</div> -->
+<!-- <div class="alram">
+    <div class="alram-icon">📢</div>
     <div class="alram-text">
         <span class="line1">
             JEduTools와 로그인이 통합되었습니다.
@@ -288,7 +288,7 @@
             </p>
         </span>
     </div>
-</div>
+</div> -->
 <div class="auth-flow-form">
     <h2>로그인</h2>
     <form action="" method="post" class="form-area">
@@ -321,17 +321,16 @@
         </div>
         <button type="submit" class="button">{{ _('로그인') }}</button>
 
-        <div class="divider-container">
+        <!-- <div class="divider-container">
             <div class="divider-line"></div><span class="divider-text">또는</span><div class="divider-line"></div>
-        </div>
+        </div> -->
         
         <!-- JEdutools 통합 로그인 -->
-        <a href="{{ url('social:begin', 'keycloak') }}" class="jedutools-button">
+        <!-- <a href="{{ url('social:begin', 'keycloak') }}" class="jedutools-button">
             <img src="{{ static('images/jedutools.png') }}" alt="JEduTools-Icon"
                 style="width: 22px; height: 25px; vertical-align: middle; margin-right: 10px;">
             JEduTools 통합 로그인
-        </a>
-
+        </a> -->
     </form>
 </div>
 {% endblock %}

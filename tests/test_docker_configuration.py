@@ -60,7 +60,7 @@ class DockerApplicationConfigurationTest(unittest.TestCase):
 
     def test_compose_defines_application_services(self):
         config = self.compose_config()
-        self.assertEqual({'db', 'redis', 'web', 'celery', 'bridge'}, set(config['services']))
+        self.assertEqual({'db', 'redis', 'web', 'celery', 'bridge', 'judge'}, set(config['services']))
 
         web_ports = config['services']['web']['ports']
         self.assertTrue(any(
@@ -73,3 +73,19 @@ class DockerApplicationConfigurationTest(unittest.TestCase):
         for internal_service in ('db', 'redis', 'bridge'):
             with self.subTest(service=internal_service):
                 self.assertNotIn('ports', config['services'][internal_service])
+
+    def test_judge_uses_arm64_tier1_runtime_without_embedded_secret(self):
+        dockerfile = (ROOT / 'docker/judge/Dockerfile').read_text()
+        config = (ROOT / 'docker/judge/judge.yml').read_text()
+        self.assertIn('FROM dmoj/runtimes-tier1:aarch64-latest', dockerfile)
+        self.assertIn('/problems/*', config)
+        self.assertNotIn('key:', config)
+        self.assertNotIn('amd64', config)
+        self.assertNotIn('x86_64', config)
+
+    def test_compose_judge_is_internal_and_has_only_ptrace_capability(self):
+        judge = self.compose_config()['services']['judge']
+        self.assertEqual(['SYS_PTRACE'], judge['cap_add'])
+        self.assertNotIn('ports', judge)
+        self.assertNotIn('-p15001', judge['command'])
+        self.assertNotIn('-s', judge['command'])

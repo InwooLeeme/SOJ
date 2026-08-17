@@ -84,6 +84,31 @@ services:
       - "9998"
       - "9999"
 
+  judge:
+    build:
+      context: .
+      dockerfile: docker/judge/Dockerfile
+      args:
+        DMOJ_JUDGE_TAG: ${DMOJ_JUDGE_TAG:-master}
+    platform: linux/arm64
+    restart: unless-stopped
+    cap_add:
+      - SYS_PTRACE
+    volumes:
+      - ${PROBLEMS_DIR:-./problems}:/problems:ro
+      - ./docker/judge/judge.yml:/judge.yml:ro
+    depends_on:
+      bridge:
+        condition: service_started
+    command:
+      - run
+      - --no-watchdog
+      - -c
+      - /judge.yml
+      - bridge
+      - ${JUDGE_NAME:-skoj-judge}
+      - ${JUDGE_KEY:-change-me}
+
 volumes:
   mariadb_data:
   redis_data:

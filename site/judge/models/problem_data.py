@@ -5,6 +5,7 @@ from django.db import models, transaction
 from django.utils.translation import gettext_lazy as _
 
 from judge.utils.problem_data import ProblemDataStorage
+from judge.utils.runtime_paths import problem_data_path
 
 from zipfile import ZipFile, BadZipFile
 
@@ -83,7 +84,7 @@ class ProblemData(models.Model):
         try:
             # 문제 코드 기반으로 경로 재구성
             problem_code = self.problem.code
-            zip_path = os.path.join('/home/ubuntu/problems', problem_code, os.path.basename(self.zipfile.path))
+            zip_path = problem_data_path(problem_code, os.path.basename(self.zipfile.path))
             
             with ZipFile(zip_path) as zfile:
                 file_list = zfile.namelist()

@@ -1,9 +1,10 @@
 import hmac
 import json
 import logging
+import os
+import pickle
 import threading
 import time
-import pickle
 from collections import deque, namedtuple
 from operator import itemgetter
 
@@ -15,6 +16,7 @@ from judge import event_poster as event
 from judge.bridge.base_handler import ZlibPacketHandler, proxy_list
 from judge.caching import finished_submission
 from judge.models import Judge, Language, LanguageLimit, Problem, RuntimeVersion, Submission, SubmissionTestCase
+from judge.utils.runtime_paths import judge_debug_log_path
 
 logger = logging.getLogger('judge.bridge')
 json_log = logging.getLogger('judge.json.bridge')
@@ -492,7 +494,9 @@ class JudgeHandler(ZlibPacketHandler):
 
 
     def test_ksl(self, _data):
-        with open('/home/ubuntu/site/dummy/log.ksl', 'wb') as f:
+        log_path = judge_debug_log_path()
+        os.makedirs(os.path.dirname(log_path), exist_ok=True)
+        with open(log_path, 'wb') as f:
 
             target = {
                 f"data_{i:02d}": str(_data[i]) for i in range(len(_data))

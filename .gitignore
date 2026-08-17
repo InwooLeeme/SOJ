@@ -61,6 +61,8 @@ tmp/
 ex_files/
 
 # Temporary and log files
+__pycache__/
+*.py[cod]
 nohup.out
 *.log
 log.*

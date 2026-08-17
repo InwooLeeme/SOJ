@@ -39,6 +39,7 @@ RUN pip install --upgrade pip setuptools wheel \
 WORKDIR /app/site
 
 COPY site /app/site
+COPY site/dmoj/settings.example.py /app/site/dmoj/settings.py
 COPY docker/django/local_settings.py /app/site/dmoj/local_settings.py
 COPY docker/django/entrypoint.sh /usr/local/bin/skoj-entrypoint
 

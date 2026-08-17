@@ -53,6 +53,21 @@ class DockerApplicationConfigurationTest(unittest.TestCase):
                 self.assertIn(value, settings)
         self.assertNotIn('/Users/', settings)
 
+    def test_docker_uses_tracked_example_as_base_settings(self):
+        dockerfile = (ROOT / 'dockerfile').read_text()
+        self.assertIn(
+            'COPY site/dmoj/settings.example.py /app/site/dmoj/settings.py',
+            dockerfile,
+        )
+
+        web = self.compose_config()['services']['web']
+        settings_mount = next(
+            volume for volume in web['volumes']
+            if volume['target'] == '/app/site/dmoj/settings.py'
+        )
+        self.assertTrue(settings_mount['source'].endswith('/site/dmoj/settings.example.py'))
+        self.assertTrue(settings_mount['read_only'])
+
     def test_example_environment_contains_no_real_secret(self):
         example = (ROOT / '.env.docker.example').read_text()
         self.assertIn('JUDGE_KEY=change-me', example)
@@ -74,10 +89,28 @@ class DockerApplicationConfigurationTest(unittest.TestCase):
             with self.subTest(service=internal_service):
                 self.assertNotIn('ports', config['services'][internal_service])
 
+        for django_service in ('web', 'celery', 'bridge'):
+            with self.subTest(service=django_service):
+                self.assertEqual(
+                    'dmoj.settings',
+                    config['services'][django_service]['environment']['DJANGO_SETTINGS_MODULE'],
+                )
+
+        self.assertEqual(
+            ['python', 'manage.py', 'runserver', '0.0.0.0:8000'],
+            config['services']['web']['command'],
+        )
+
+    def test_example_environment_enables_local_static_serving(self):
+        example = (ROOT / '.env.docker.example').read_text()
+        self.assertIn('DEBUG=True', example)
+
     def test_judge_uses_arm64_tier1_runtime_without_embedded_secret(self):
         dockerfile = (ROOT / 'docker/judge/Dockerfile').read_text()
         config = (ROOT / 'docker/judge/judge.yml').read_text()
         self.assertIn('FROM dmoj/runtimes-tier1:aarch64-latest', dockerfile)
+        self.assertIn('git fetch --depth 1 origin "${DMOJ_JUDGE_COMMIT}"', dockerfile)
+        self.assertNotIn('github.com/DMOJ/judge-server/archive', dockerfile)
         self.assertIn('/problems/*', config)
         self.assertNotIn('key:', config)
         self.assertNotIn('amd64', config)
@@ -87,5 +120,21 @@ class DockerApplicationConfigurationTest(unittest.TestCase):
         judge = self.compose_config()['services']['judge']
         self.assertEqual(['SYS_PTRACE'], judge['cap_add'])
         self.assertNotIn('ports', judge)
+        self.assertEqual('run', judge['command'][0])
         self.assertNotIn('-p15001', judge['command'])
         self.assertNotIn('-s', judge['command'])
+
+    def test_docker_guide_contains_complete_local_setup_sequence(self):
+        guide = (ROOT / 'DOCKER.md').read_text()
+        for command in (
+            'cp .env.docker.example .env.docker',
+            'mkdir -p problems',
+            'docker compose --env-file .env.docker build',
+            'python manage.py migrate',
+            'python manage.py collectstatic --noinput',
+            'python manage.py addjudge',
+            'python manage.py createsuperuser',
+            'docker compose --env-file .env.docker up -d',
+        ):
+            with self.subTest(command=command):
+                self.assertIn(command, guide)

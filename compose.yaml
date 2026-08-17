@@ -11,12 +11,14 @@ x-app: &app
     - path: ${SKOJ_ENV_FILE:-.env.docker}
       required: false
   environment:
+    DJANGO_SETTINGS_MODULE: dmoj.settings
     DB_NAME: ${DB_NAME:-dmoj}
     DB_USER: ${DB_USER:-dmoj}
     DB_PASSWORD: ${DB_PASSWORD:-change-me}
     DMOJ_PROBLEM_DATA_ROOT: /problems
   volumes:
     - ./site:/app/site
+    - ./site/dmoj/settings.example.py:/app/site/dmoj/settings.py:ro
     - ./docker/django/local_settings.py:/app/site/dmoj/local_settings.py:ro
     - static_data:/app/site/tmp/static
     - ${PROBLEMS_DIR:-./problems}:/problems
@@ -60,16 +62,7 @@ services:
 
   web:
     <<: *app
-    command:
-      - gunicorn
-      - dmoj.wsgi:application
-      - --bind
-      - 0.0.0.0:8000
-      - --workers
-      - "3"
-      - --timeout
-      - "120"
-      - --reload
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
     ports:
       - "127.0.0.1:8000:8000"
 
@@ -89,7 +82,7 @@ services:
       context: .
       dockerfile: docker/judge/Dockerfile
       args:
-        DMOJ_JUDGE_TAG: ${DMOJ_JUDGE_TAG:-master}
+        DMOJ_JUDGE_COMMIT: ${DMOJ_JUDGE_COMMIT:-5ef74c5d6cad9efb2e86a5bb8ff2c90aaa6e435c}
     platform: linux/arm64
     restart: unless-stopped
     cap_add:
